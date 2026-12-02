@@ -34,7 +34,6 @@ a{color:inherit}
 .sheet{background:var(--paper);border:1px solid #000;padding:60px 76px 60px}
 
 /* title block */
-.eyebrow{font-family:var(--sans);font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
 h1{font-size:clamp(33px,5.4vw,48px);line-height:1.07;letter-spacing:-.014em;font-weight:700;color:var(--ink);margin:0 0 16px;text-wrap:balance}
 .standfirst{font-size:clamp(19px,2.4vw,22.5px);line-height:1.42;color:#333;margin:0;max-width:29em;text-wrap:balance}
 
@@ -55,15 +54,14 @@ h2{font-size:26px;line-height:1.2;letter-spacing:-.006em;font-weight:700;color:v
 /* figures */
 figure{margin:36px 0}
 figcaption{font-family:var(--sans);border-top:2px solid #000;padding-top:11px}
-figcaption span{display:block;font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-figcaption strong{display:block;font-size:17.5px;line-height:1.3;font-weight:650;color:var(--ink);margin-top:4px}
+figcaption strong{display:block;font-size:17.5px;line-height:1.3;font-weight:650;color:var(--ink)}
 figure img{display:block;width:100%;height:auto;margin:14px 0 0}
 .note{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
 
 /* tables */
 .data{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;margin-top:6px;align-items:start}
 table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
-caption{caption-side:top;text-align:left;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 0 9px}
+caption{caption-side:top;text-align:left;font-size:14.5px;font-weight:650;color:var(--ink);padding:0 0 9px}
 th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
 thead th{font-size:12.5px;font-weight:600;color:var(--muted);border-top:2px solid #000;border-bottom:1px solid #000}
 tbody th{font-weight:400;white-space:nowrap}
@@ -101,7 +99,6 @@ footer a{color:#666}
 <article class="sheet">
 
 <header>
-<p class="eyebrow">Research note · November 2026</p>
 <h1>The Benchmark of Benchmarks</h1>
 <p class="standfirst">How often do benchmarks in the same field agree on which AI model is better?</p>
 </header>
@@ -115,7 +112,7 @@ footer a{color:#666}
 <p class="lead">If you ask which AI model is better, different coding benchmarks agree 79% of the time, compared with 62% for legal. A coin flip is 50%.</p>
 
 <figure>
-<figcaption><span>Figure 1</span><strong>Agreement between benchmarks in the same field</strong></figcaption>
+<figcaption><strong>Agreement between benchmarks in the same field</strong></figcaption>
 <img src="fig-by-field.png" width="1640" height="1355" alt="How often two benchmarks in the same field agree on which AI is better: science 84, coding 79, office work 77, finance 73, legal 62">
 <p class="note">Agreement rate: how often two benchmarks rank the same two AI models the same way. A coin flip is 50%.</p>
 </figure>
@@ -126,7 +123,7 @@ footer a{color:#666}
 <p>Far less than a coding one. A few points up or down is largely arbitrary. If many benchmarks agree, the model is probably just stronger overall (not necessarily better at law).</p>
 
 <figure>
-<figcaption><span>Figure 2</span><strong>How often each legal benchmark agrees with the other four</strong></figcaption>
+<figcaption><strong>How often each legal benchmark agrees with the other four</strong></figcaption>
 <img src="fig-legal-each.png" width="1640" height="1517" alt="How often each legal benchmark agrees with the other four: Certera 57, Harvey LAB 62, Legora BAR 58, Mercor APEX 63, Vals Legal Research 67">
 <p class="note">Harvey LAB as run by Vals. The line at 79 is the coding figure.</p>
 </figure>
