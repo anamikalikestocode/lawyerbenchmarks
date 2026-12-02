@@ -4,65 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Benchmark of Benchmarks</title>
-<meta name="description" content="">
+<meta name="description" content="How often do benchmarks in the same field agree on which AI model is better? Coding benchmarks agree 79% of the time, legal benchmarks 62%. A coin flip is 50%.">
+<link rel="canonical" href="https://lawyerbenchmarks.com/benchmark-of-benchmarks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="lawyerbenchmarks.com">
+<meta property="og:title" content="The Benchmark of Benchmarks">
+<meta property="og:description" content="How often do benchmarks in the same field agree on which AI model is better? Coding benchmarks agree 79% of the time, legal benchmarks 62%. A coin flip is 50%.">
+<meta property="og:url" content="https://lawyerbenchmarks.com/benchmark-of-benchmarks/">
+<meta property="og:image" content="https://lawyerbenchmarks.com/benchmark-of-benchmarks/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="How often two benchmarks in the same field agree on which AI is better: science 84, coding 79, office work 77, finance 73, legal 62">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@anamika__x">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23000'/%3E%3C/svg%3E">
 <style>
+:root{
+  --amber:#FBE0A8;--paper:#fff;--ink:#111;--body:#1d1d1d;--muted:#5f5f5f;--rule:#dcdcdc;
+  --accent:#d9480f;--soft:#f5b49a;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:#FBE0A8;color:#000;font-family:"Times New Roman",Times,serif}
-main{max-width:1180px;margin:0 auto;padding:40px 16px 60px}
-.narrow{max-width:680px;margin:0 auto}
-h1{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.05;margin:10px 0 10px;text-align:center}
-.lede{text-align:center;font-size:clamp(18px,2vw,22px);margin:0 0 30px;color:#333}
-h2{font-weight:400;font-size:26px;margin:56px 0 14px;border-bottom:1px solid #000;padding-bottom:6px}
-a{color:#000}
-.map{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.map svg{min-width:720px}
-.key{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;margin:18px 0 0}
-.key i{display:inline-block;width:14px;height:11px;border:1px solid #000;margin-right:7px;vertical-align:-1px}
-.notes{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#222;margin-top:14px}
-.notes p{margin:0 0 6px}
-.src{font-size:11.5px;color:#666}
-ul.cards{list-style:none;padding:0;margin:0}
-ul.cards li{padding:12px 0;border-bottom:1px solid #ddd;font-size:19px}
-ul.cards li span{display:block;font-size:16px;color:#555;margin-top:3px}
-.soon{color:#999}
-footer{text-align:center;color:#6f5a2a;font-size:14px;padding:50px 16px 40px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--amber);color:var(--body);font-family:var(--serif);font-size:18.5px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 0}
+.back{font-family:var(--sans);font-size:14px;line-height:1.3;margin:0 0 14px}
+.back a{text-decoration:none;border-bottom:1px solid rgba(0,0,0,.4)}
+.back a:hover{border-bottom-color:#000}
+.sheet{background:var(--paper);border:1px solid #000;padding:60px 76px 60px}
+
+/* title block */
+.eyebrow{font-family:var(--sans);font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-size:clamp(33px,5.4vw,48px);line-height:1.07;letter-spacing:-.014em;font-weight:700;color:var(--ink);margin:0 0 16px;text-wrap:balance}
+.standfirst{font-size:clamp(19px,2.4vw,22.5px);line-height:1.42;color:#333;margin:0;max-width:29em;text-wrap:balance}
+
+/* headline numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:38px 0 32px;border-top:1px solid #000;border-bottom:1px solid #000}
+.stat{padding:20px 18px 18px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--rule)}
+.stat b{display:block;font-family:var(--sans);font-weight:700;font-size:clamp(34px,6.4vw,50px);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat b i{font-style:normal;font-size:.52em;font-weight:600;letter-spacing:0;margin-left:2px}
+.stat.legal b{color:var(--accent)}
+.stat span{display:block;font-family:var(--sans);font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:9px}
+
+/* text */
+p{margin:0 0 1.05em;text-wrap:pretty}
+.lead{font-size:1.09em;line-height:1.55;color:var(--ink)}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.006em;font-weight:700;color:var(--ink);margin:56px 0 14px;text-wrap:balance}
+
+/* figures */
+figure{margin:36px 0}
+figcaption{font-family:var(--sans);border-top:2px solid #000;padding-top:11px}
+figcaption span{display:block;font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+figcaption strong{display:block;font-size:17.5px;line-height:1.3;font-weight:650;color:var(--ink);margin-top:4px}
+figure img{display:block;width:100%;height:auto;margin:14px 0 0}
+.note{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+
+/* tables */
+.data{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;margin-top:6px;align-items:start}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 0 9px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+thead th{font-size:12.5px;font-weight:600;color:var(--muted);border-top:2px solid #000;border-bottom:1px solid #000}
+tbody th{font-weight:400;white-space:nowrap}
+.num{text-align:right;padding-right:0}
+tr.hl th,tr.hl td{font-weight:700;color:var(--accent)}
+
+footer{text-align:center;font-family:var(--sans);color:#6f5a2a;font-size:13.5px;line-height:1.5;padding:44px 16px 44px}
 footer a{color:#6f5a2a}
-.post{font-size:19px;line-height:1.5}
-.post img{width:100%;height:auto;border:1px solid #eee;margin:14px 0 22px}
-.tweet{white-space:pre-line;margin:0 0 6px}
-.back{font-size:15px}
-@media (max-width:640px){.key{grid-template-columns:1fr}}
-</style>
-<style>
-.bob{max-width:760px;margin:0 auto;padding:10px 0 60px}
-.bob .back{font-size:15px;margin:0 0 10px}
-.bob h1{font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.04;text-align:center;margin:clamp(22px,5vh,48px) 0 12px}
-.bob .lede{font-size:clamp(19px,2vw,25px);text-align:center;margin:0 0 22px;color:#000}
-.bob .what{font-size:17px;text-align:center;color:#444;max-width:34em;margin:0 auto 30px}
-.bob h2{font-size:22px;font-weight:normal;margin:44px 0 8px;border:0;padding:0}
-.bob p{font-size:16px;line-height:1.45}
-.bob .chart{background:#fff;border:1.5px solid #000;overflow:hidden;margin:14px 0 26px}
-.bob .chart img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+
+@media (max-width:720px){
+  body{font-size:17.5px}
+  .wrap{padding:16px 10px 0}
+  .sheet{padding:32px 20px 36px}
+  .stats{margin:28px 0 26px}
+  .stat{padding:16px 8px 14px 0}
+  .stat+.stat{padding-left:12px}
+  .stat span{font-size:12px}
+  h2{font-size:23px;margin-top:44px}
+  figure{margin:30px 0}
+  figcaption strong{font-size:16px}
+  .data{grid-template-columns:1fr;gap:30px}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;padding:0}
+  .back,footer{display:none}
+  figure,table{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<main>
-<div class="bob">
-<p class="back"><a href="/">← back</a></p>
+<main class="wrap">
+<p class="back"><a href="/">← lawyerbenchmarks.com</a></p>
+<article class="sheet">
+
+<header>
+<p class="eyebrow">Research note · November 2026</p>
 <h1>The Benchmark of Benchmarks</h1>
-<p class="lede">How often do benchmarks in the same field agree on which AI model is better?</p>
-<p class="what">If you ask which AI model is better, different coding benchmarks agree 79% of the time, compared with 62% for legal. A coin flip is 50%.</p>
-<div class="chart" style="aspect-ratio:1029/846"><img src="by-field.jpg" alt="How often two benchmarks in the same field agree on which AI is better: science 84, coding 79, office work 77, finance 73, legal 62"></div>
+<p class="standfirst">How often do benchmarks in the same field agree on which AI model is better?</p>
+</header>
+
+<div class="stats" role="group" aria-label="Headline figures">
+<div class="stat legal"><b>62<i>%</i></b><span>Legal benchmarks agree</span></div>
+<div class="stat"><b>79<i>%</i></b><span>Coding benchmarks agree</span></div>
+<div class="stat"><b>50<i>%</i></b><span>A coin flip</span></div>
+</div>
+
+<p class="lead">If you ask which AI model is better, different coding benchmarks agree 79% of the time, compared with 62% for legal. A coin flip is 50%.</p>
+
+<figure>
+<figcaption><span>Figure 1</span><strong>Agreement between benchmarks in the same field</strong></figcaption>
+<img src="fig-by-field.png" width="1640" height="1355" alt="How often two benchmarks in the same field agree on which AI is better: science 84, coding 79, office work 77, finance 73, legal 62">
+<p class="note">Agreement rate: how often two benchmarks rank the same two AI models the same way. A coin flip is 50%.</p>
+</figure>
+
 <p>Each benchmark has its own standard for good answers but those vary more in law than in other fields.</p>
+
 <h2>How much should you trust a legal benchmark?</h2>
 <p>Far less than a coding one. A few points up or down is largely arbitrary. If many benchmarks agree, the model is probably just stronger overall (not necessarily better at law).</p>
-<div class="chart" style="aspect-ratio:1029/1031"><img src="legal-each.jpg" alt="How often each legal benchmark agrees with the other four: Certera 57, Harvey LAB 62, Legora BAR 58, Mercor APEX 63, Vals Legal Research 67"></div>
+
+<figure>
+<figcaption><span>Figure 2</span><strong>How often each legal benchmark agrees with the other four</strong></figcaption>
+<img src="fig-legal-each.png" width="1640" height="1517" alt="How often each legal benchmark agrees with the other four: Certera 57, Harvey LAB 62, Legora BAR 58, Mercor APEX 63, Vals Legal Research 67">
+<p class="note">Harvey LAB as run by Vals. The line at 79 is the coding figure.</p>
+</figure>
+
 <h2>Why</h2>
 <p>This is largely because answer keys make legal judgments in grading, which gives them more room to disagree (and way more ways to get the grading wrong).</p>
 <p>Legal work has many good answers, which a panel of experts won’t settle either (it outvotes a lawyer’s view even where good lawyers differ).</p>
 <p>Some benchmarks already account for that (grading against many lawyers’ rubrics, explaining every point, taking points off for over-editing) but more should follow.</p>
+
+<h2>The numbers</h2>
+<div class="data">
+<table>
+<caption>By field</caption>
+<thead><tr><th scope="col">Field</th><th scope="col" class="num">Benchmarks</th><th scope="col" class="num">Agreement</th></tr></thead>
+<tbody>
+<tr><th scope="row">Science</th><td class="num">3</td><td class="num">84%</td></tr>
+<tr><th scope="row">Coding</th><td class="num">9</td><td class="num">79%</td></tr>
+<tr><th scope="row">Office work</th><td class="num">5</td><td class="num">77%</td></tr>
+<tr><th scope="row">Finance</th><td class="num">3</td><td class="num">73%</td></tr>
+<tr class="hl"><th scope="row">Legal</th><td class="num">5</td><td class="num">62%</td></tr>
+</tbody>
+</table>
+<table>
+<caption>Legal benchmarks vs the other four</caption>
+<thead><tr><th scope="col">Benchmark</th><th scope="col" class="num">Agreement</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vals Legal Research</th><td class="num">67%</td></tr>
+<tr><th scope="row">Mercor APEX</th><td class="num">63%</td></tr>
+<tr><th scope="row">Harvey LAB</th><td class="num">62%</td></tr>
+<tr><th scope="row">Legora BAR</th><td class="num">58%</td></tr>
+<tr><th scope="row">Certera</th><td class="num">57%</td></tr>
+</tbody>
+</table>
 </div>
+
+</article>
 </main>
 <footer>if anything here is interesting, reach out: <a href="https://x.com/anamika__x">@anamika__x</a> or <a href="mailto:anabhoyrul@gmail.com">anabhoyrul@gmail.com</a></footer>
 </body>
