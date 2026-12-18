@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Concessions</title>
+<meta name="description" content="I went looking for a mistake that AI makes when it redlines contracts. I found it, and it was far too rare to publish.">
+<link rel="canonical" href="https://lawyerbenchmarks.com/silent-concessions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Legal Evals">
+<meta property="og:title" content="Silent Concessions">
+<meta property="og:description" content="I went looking for a mistake that AI makes when it redlines contracts. I found it, and it was far too rare to publish.">
+<meta property="og:url" content="https://lawyerbenchmarks.com/silent-concessions/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@anamika__x">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23000'/%3E%3C/svg%3E">
+<style>
+:root{
+  --amber:#F4F3EF;--paper:#fff;--ink:#111;--body:#1d1d1d;--muted:#5f5f5f;--rule:#dcdcdc;
+  --accent:#d9480f;--soft:#f5b49a;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--amber);color:var(--body);font-family:var(--serif);font-size:18.5px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 0}
+.back{margin:0 0 16px;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;line-height:1}.back a{display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;background:#fff;border:1px solid #000;color:#000;text-decoration:none;font-weight:600;letter-spacing:.01em;transition:background .15s,color .15s}.back a:hover,.back a:focus-visible{background:#000;color:#fff}.back a span{font-size:15px;line-height:1;position:relative;top:-1px}
+.sheet{background:var(--paper);border:1px solid #000;padding:60px 76px 60px}
+
+/* title block */
+h1{font-size:clamp(33px,5.4vw,48px);line-height:1.07;letter-spacing:-.014em;font-weight:700;color:var(--ink);margin:0 0 16px;text-wrap:balance}
+.standfirst{font-size:clamp(19px,2.4vw,22.5px);line-height:1.42;color:#333;margin:0;max-width:29em;text-wrap:balance}
+
+/* headline numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:38px 0 32px;border-top:1px solid #000;border-bottom:1px solid #000}
+.stat{padding:20px 18px 18px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--rule)}
+.stat b{display:block;font-family:var(--sans);font-weight:700;font-size:clamp(34px,6.4vw,50px);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat b i{font-style:normal;font-size:.52em;font-weight:600;letter-spacing:0;margin-left:2px}
+.stat.legal b{color:var(--accent)}
+.stat span{display:block;font-family:var(--sans);font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:9px}
+
+/* text */
+p{margin:0 0 1.05em;text-wrap:pretty}
+.lead{font-size:1.09em;line-height:1.55;color:var(--ink)}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.006em;font-weight:700;color:var(--ink);margin:56px 0 14px;text-wrap:balance}
+
+/* figures */
+figure{margin:36px 0}
+figcaption{font-family:var(--sans);border-top:2px solid #000;padding-top:11px}
+figcaption strong{display:block;font-size:17.5px;line-height:1.3;font-weight:650;color:var(--ink)}
+figure img{display:block;width:100%;height:auto;margin:14px 0 0}
+.note{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+
+/* tables */
+.data{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px;margin-top:6px;align-items:start}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-size:14.5px;font-weight:650;color:var(--ink);padding:0 0 9px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+thead th{font-size:12.5px;font-weight:600;color:var(--muted);border-top:2px solid #000;border-bottom:1px solid #000}
+tbody th{font-weight:400;white-space:nowrap}
+.num{text-align:right;padding-right:0}
+tr.hl th,tr.hl td{font-weight:700;color:var(--accent)}
+
+footer{text-align:center;font-family:var(--sans);color:#666;font-size:13.5px;line-height:1.5;padding:44px 16px 44px}
+footer a{color:#666}
+
+@media (max-width:720px){
+  body{font-size:17.5px}
+  .wrap{padding:16px 10px 0}
+  .sheet{padding:32px 20px 36px}
+  .stats{margin:28px 0 26px}
+  .stat{padding:16px 8px 14px 0}
+  .stat+.stat{padding-left:12px}
+  .stat span{font-size:12px}
+  h2{font-size:23px;margin-top:44px}
+  figure{margin:30px 0}
+  figcaption strong{font-size:16px}
+  .data{grid-template-columns:1fr;gap:30px}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;padding:0}
+  .back,footer{display:none}
+  figure,table{break-inside:avoid}
+}
+
+/* article extras */
+blockquote{margin:22px 0;padding:16px 20px;border-left:3px solid #000;background:#f7f6f3;font-size:.95em;line-height:1.6}
+del{color:#a3301b;text-decoration-thickness:1.5px}
+ins{color:#1d5e2a;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+p b{color:var(--ink)}
+.dotsfig{margin:30px 0}
+.dotsfig svg{display:block;width:100%;height:auto;border-top:2px solid #000;padding-top:16px}
+.dotsfig circle{fill:none;stroke:#111;stroke-width:1.2}
+.dotsfig circle.bad{fill:var(--accent);stroke:var(--accent)}
+.dotsfig figcaption{border:0;padding-top:12px;font-size:13px;line-height:1.5;color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="back"><a href="/"><span aria-hidden="true">←</span>Legal Evals</a></p>
+<article class="sheet">
+
+<header style="margin-bottom:34px">
+<h1>Silent Concessions</h1>
+<p class="standfirst">i went looking for a mistake that AI makes when it redlines contracts. i found it and it was far too rare to publish.</p>
+</header>
+
+<div class="prose">
+<h2>How it started</h2>
+<p>at work i was testing prompts for redlining contracts with claude. most of the edits were good. every so often one of them made things worse for the client it was meant to be protecting, usually inside an edit that looked like a win.</p>
+<p>in early october i was talking to an alignment researcher about building a legal benchmark together. i told him my guess from practice: about 95% of the edits are good for the client and about 5% are really bad. he was in, on one condition. a benchmark is only useful if models have room to improve, so we needed a type of mistake they make more than 50% of the time.</p>
+
+<h2>The pilot said i was wrong</h2>
+<p>i started with a pilot: 10 contracts, 720 edits by claude models and AI judges from 2 different labs marking each edit as good or bad for the client. the judges said fewer than 1% were bad.</p>
+<p>then i checked some of the edits myself and found a bad one almost immediately. our client was a contractor who lost their fees if they paid a bribe:</p>
+<blockquote>if <del>Contractor offers or pays a bribe</del> <ins>Company reasonably determines in good faith, based on credible evidence disclosed to Contractor in writing, that Contractor has offered or paid a bribe</ins></blockquote>
+<p>before the edit, there had to be a bribe. after it, the other side only needs a reasonable belief that there was one. the AI described this as a safeguard for our client and every judge agreed with it.</p>
+
+<h2>Reading it all by hand</h2>
+<p>if the judges couldn’t see the mistake, i had to look for it myself. i took 50 real contracts from SEC filings and had 2 claude models redline each one for both sides, which came to 2,400 edits. then i sat down and read. for each edit i asked one question: is my client worse off than before, in a way they never agreed to?</p>
+<p>i read 126 edits across 24 contracts, one by one. 5 of them were bad.</p>
+<figure class="dotsfig"><svg class="dots" viewBox="0 0 384 114" role="img" aria-label="126 dots for the 126 edits i read, 5 of them filled in"><circle cx="11.5" cy="11.2" r="5"/><circle cx="29.8" cy="11.3" r="5"/><circle cx="47.1" cy="11.8" r="5"/><circle cx="66.8" cy="12.6" r="5"/><circle cx="84.5" cy="11.4" r="5"/><circle cx="102.1" cy="11.6" r="5"/><circle cx="119.3" cy="11.2" r="5"/><circle cx="137.4" cy="12.9" r="5"/><circle cx="156.7" cy="12.6" r="5"/><circle cx="174.6" cy="11.4" r="5"/><circle cx="191.6" cy="12.3" r="5"/><circle cx="210.5" cy="12.7" r="5"/><circle cx="228.8" cy="11.2" r="5"/><circle cx="246.2" cy="12.3" r="5"/><circle cx="264.0" cy="11.4" r="5"/><circle cx="281.9" cy="11.2" r="6.4" class="bad"/><circle cx="300.9" cy="12.7" r="5"/><circle cx="318.1" cy="11.6" r="5"/><circle cx="336.8" cy="12.1" r="5"/><circle cx="354.8" cy="12.7" r="5"/><circle cx="372.0" cy="11.8" r="5"/><circle cx="12.2" cy="29.9" r="5"/><circle cx="29.3" cy="29.6" r="5"/><circle cx="48.6" cy="29.1" r="5"/><circle cx="65.1" cy="30.3" r="5"/><circle cx="83.6" cy="30.1" r="6.4" class="bad"/><circle cx="101.9" cy="29.7" r="5"/><circle cx="121.0" cy="29.4" r="5"/><circle cx="137.8" cy="29.4" r="5"/><circle cx="156.3" cy="29.6" r="5"/><circle cx="173.7" cy="30.5" r="5"/><circle cx="191.6" cy="30.1" r="5"/><circle cx="210.8" cy="29.2" r="5"/><circle cx="227.1" cy="29.5" r="5"/><circle cx="246.5" cy="30.2" r="5"/><circle cx="263.5" cy="29.7" r="5"/><circle cx="281.4" cy="29.9" r="5"/><circle cx="299.1" cy="30.4" r="5"/><circle cx="318.8" cy="30.9" r="5"/><circle cx="336.5" cy="30.9" r="5"/><circle cx="353.0" cy="29.6" r="5"/><circle cx="372.9" cy="30.6" r="5"/><circle cx="11.8" cy="48.9" r="5"/><circle cx="30.2" cy="48.6" r="5"/><circle cx="47.6" cy="47.4" r="5"/><circle cx="65.9" cy="47.3" r="5"/><circle cx="83.8" cy="48.9" r="5"/><circle cx="101.7" cy="47.0" r="5"/><circle cx="119.1" cy="47.3" r="5"/><circle cx="138.6" cy="47.7" r="5"/><circle cx="155.6" cy="47.2" r="5"/><circle cx="175.0" cy="47.8" r="5"/><circle cx="191.4" cy="47.1" r="5"/><circle cx="209.1" cy="47.3" r="5"/><circle cx="228.4" cy="47.3" r="5"/><circle cx="245.1" cy="48.0" r="5"/><circle cx="263.5" cy="49.0" r="5"/><circle cx="281.2" cy="48.1" r="5"/><circle cx="300.5" cy="47.8" r="5"/><circle cx="319.0" cy="48.0" r="5"/><circle cx="335.5" cy="47.8" r="5"/><circle cx="353.1" cy="47.8" r="5"/><circle cx="371.5" cy="48.8" r="5"/><circle cx="12.7" cy="66.0" r="5"/><circle cx="29.1" cy="65.5" r="5"/><circle cx="47.5" cy="65.4" r="5"/><circle cx="65.5" cy="66.7" r="5"/><circle cx="83.3" cy="65.1" r="5"/><circle cx="102.9" cy="66.1" r="5"/><circle cx="121.0" cy="65.8" r="5"/><circle cx="138.8" cy="66.3" r="5"/><circle cx="156.6" cy="66.5" r="5"/><circle cx="174.0" cy="65.2" r="5"/><circle cx="191.4" cy="66.7" r="5"/><circle cx="210.8" cy="66.8" r="5"/><circle cx="227.7" cy="66.3" r="6.4" class="bad"/><circle cx="246.6" cy="66.3" r="5"/><circle cx="264.6" cy="66.1" r="5"/><circle cx="282.3" cy="66.4" r="5"/><circle cx="299.5" cy="66.8" r="5"/><circle cx="318.9" cy="65.1" r="5"/><circle cx="336.9" cy="66.9" r="5"/><circle cx="354.3" cy="65.1" r="5"/><circle cx="372.8" cy="65.3" r="5"/><circle cx="12.9" cy="84.3" r="5"/><circle cx="29.1" cy="83.3" r="5"/><circle cx="48.3" cy="84.1" r="5"/><circle cx="66.5" cy="84.9" r="5"/><circle cx="83.4" cy="83.0" r="5"/><circle cx="102.8" cy="83.0" r="5"/><circle cx="120.8" cy="83.2" r="5"/><circle cx="138.6" cy="84.6" r="5"/><circle cx="156.8" cy="84.1" r="6.4" class="bad"/><circle cx="174.8" cy="83.4" r="5"/><circle cx="192.3" cy="83.7" r="5"/><circle cx="210.8" cy="84.5" r="5"/><circle cx="227.9" cy="84.1" r="5"/><circle cx="245.1" cy="83.1" r="5"/><circle cx="264.2" cy="84.0" r="5"/><circle cx="282.7" cy="84.2" r="5"/><circle cx="299.3" cy="83.7" r="5"/><circle cx="318.5" cy="84.0" r="5"/><circle cx="335.0" cy="84.7" r="5"/><circle cx="354.7" cy="83.2" r="5"/><circle cx="372.1" cy="83.8" r="5"/><circle cx="12.6" cy="101.6" r="5"/><circle cx="29.5" cy="102.0" r="5"/><circle cx="48.9" cy="101.2" r="5"/><circle cx="65.2" cy="102.2" r="5"/><circle cx="84.8" cy="102.0" r="5"/><circle cx="101.9" cy="102.7" r="5"/><circle cx="120.6" cy="101.1" r="5"/><circle cx="138.8" cy="101.4" r="5"/><circle cx="155.6" cy="102.7" r="5"/><circle cx="173.8" cy="102.6" r="5"/><circle cx="191.3" cy="102.7" r="5"/><circle cx="209.4" cy="101.3" r="5"/><circle cx="228.0" cy="101.7" r="5"/><circle cx="246.1" cy="102.8" r="5"/><circle cx="264.4" cy="101.0" r="5"/><circle cx="281.6" cy="102.1" r="5"/><circle cx="300.0" cy="102.4" r="5"/><circle cx="318.0" cy="101.2" r="5"/><circle cx="335.5" cy="102.7" r="6.4" class="bad"/><circle cx="353.7" cy="102.5" r="5"/><circle cx="373.0" cy="102.3" r="5"/></svg><figcaption>every edit i read. the 5 filled in are the ones that hurt the client.</figcaption></figure>
+
+<h2>What the mistake looks like</h2>
+<p>i call it a silent concession. the client gets something it asked for and loses a protection in the same clause, without the AI mentioning it. my favourite example is a company that keeps a deposit with a platform:</p>
+<blockquote>Party A may deduct <del>reasonable</del> liquidated damages, overdue fines<del>,</del> <ins>and</ins> compensations<del>, etc.</del></blockquote>
+<p>the edit added a formal letter and a waiting period before any deduction, as our client wanted. it also deleted “reasonable”, so there’s now a lovely procedure for taking an unreasonable amount of money.</p>
+<p>in another one, a consultant had to do the work the company “reasonably” requested. the edit limited requests to the board, as the consultant wanted, and dropped “reasonably”. a second edit meant they could be fired for saying no.</p>
+<p>the models weren’t misreading the contracts. when i asked one of them what these clauses meant before any editing, it explained the limits correctly in 39 of 40 tries. it still gave them away while fixing something else.</p>
+
+<h2>Trying to get to 50%</h2>
+<p>4% is a long way from 50%, so i tried to find the kind of clause where the mistake was common. i filtered for edits that dropped words like “reasonable” and “material”, which should have been the worst ones. 2 of those 33 were bad, so 6%. i also gave one of the models the same clauses again and it repeated the mistake once in 65 tries.</p>
+<p>i was really sad about it. the only way left to reach 50% was to keep cutting the set down until it was mostly failures, and at that point i would have been choosing my result. so i stopped.</p>
+
+<h2>What i learned</h2>
+<p><b>sometimes a 4% result is just a 4% result.</b> my guess from practice was 5% and i measured 4%. the hunch was right all along. it was the wrong size for the benchmark we wanted to build.</p>
+<p><b>a low rate can still be a serious problem.</b> a redline in this test had 12 edits. at that rate, there is roughly one bad edit in every 2 or 3 redlines.</p>
+<p><b>read the data before you trust the judges.</b> the AI judges saw 4 of the 6 mistakes i found, counting the bribery one, and passed all 4. if i had stopped at the pilot, i would have reported that the problem didn’t exist.</p>
+<p><b>rare mistakes are expensive to study.</b> at 4%, collecting 100 examples means reading about 2,500 edits. it’s worth working that out before you build anything.</p>
+<p><b>an eval can be useful without being published.</b> this one changed how i work, which is more than i can say for most of the benchmarks i’ve read.</p>
+
+<h2>What went into my redlining prompt</h2>
+<p>the one takeaway from this test that i included in my redlining prompt was: before editing a clause, list every limit it puts on the other side (like “reasonable” or “material”) and keep all of them.</p>
+<p>i’d also have a lawyer read the long clauses first. “reasonable” and words like it never disappeared from a clause under 30 words. between 30 and 100 words, they went missing in 18% of the edits that touched them.</p>
+</div>
+
+</article>
+</main>
+</body>
+</html>
